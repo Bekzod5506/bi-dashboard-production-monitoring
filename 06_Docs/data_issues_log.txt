@@ -1,0 +1,77 @@
+DATA ISSUES LOG
+Production Monitoring BI Dashboard — Furniture Manufacturer
+Source files: Furniture_MasterData_RAW.xlsx, Furniture_TransactionalData_RAW.xlsx
+
+===============================================================
+FILE: Furniture_MasterData_RAW.xlsx
+===============================================================
+
+Sheet: Lines
+- No issues. Clean reference table (LineID, LineName, Plant).
+
+Sheet: Products
+- CostPerUnit: some values stored as text with a "$" prefix (e.g. "$145.00")
+  instead of a plain number. Mixed with rows that are already numeric.
+- ProductID: duplicate ID "P5" appears twice, with slightly different Name
+  values ("Queen Bed Frame" vs "Queen Bedframe") — simulates a data-entry
+  error where the same product was typed differently.
+
+Sheet: Machines
+- Status: inconsistent casing/spacing across rows — "Running", "running",
+  "RUNNING", "Run", "Idle", "idle", "Under Repair", "under repair".
+- UtilizationRate: mixed formats — some rows store a decimal (e.g. 0.82),
+  others store text with a percent sign (e.g. "82%").
+- RepairTime: blank in a number of rows.
+
+===============================================================
+FILE: Furniture_TransactionalData_RAW.xlsx
+===============================================================
+
+Sheet: Shifts
+- TotalLaborHours: mostly numeric, but some rows contain text like "8 hrs"
+  instead of a plain number.
+- IdleHours: blank in a number of rows.
+- ShiftID: one ID is duplicated across two different rows (should be unique).
+
+Sheet: Resources
+- Type: inconsistent casing — "Labor"/"labor"/"LABOR",
+  "Material"/"material"/"MATERIAL", "Energy"/"energy"/"Energy " (trailing space).
+- Cost: blank in a number of rows.
+- ActualUsage: a small number of rows have a negative value, which isn't
+  physically possible for a usage quantity.
+
+Sheet: Production (the messiest table)
+- Date: same date stored in three different formats within the same column
+  — ISO (2026-06-03), US (06/03/2026), and short day-month-year (3-Jun-26).
+- LineID: inconsistent representation of the same line — "L1", "line1", "1"
+  (and similarly for L2/L3) instead of one consistent ID format.
+- Shift: inconsistent casing/spacing — "Morning"/"morning "/"MORNING",
+  "Afternoon"/"afternoon"/"AFTERNOON", "Night"/" Night"/"night".
+- Output: blank in some rows; a few rows contain the text "unknown" instead
+  of a number; one or two rows have a negative value.
+- DefectiveUnits: blank in some rows; a few rows contain the text "N/A"
+  instead of a number.
+- Duplicate rows: 6 exact duplicate rows found (same values across every
+  column, copy-paste style error).
+
+===============================================================
+CLEANING RULES TO DECIDE / APPLY (fill in as you clean)
+===============================================================
+- [ ] Products.CostPerUnit  -> strip "$", convert to numeric
+- [ ] Products.ProductID    -> resolve duplicate P5, keep one Name
+- [ ] Machines.Status       -> standardize casing (e.g. Title Case)
+- [ ] Machines.UtilizationRate -> convert "%" text to decimal, unify scale
+- [ ] Machines.RepairTime   -> fill blanks (rule: ______________)
+- [ ] Shifts.TotalLaborHours -> strip " hrs", convert to numeric
+- [ ] Shifts.IdleHours      -> fill blanks (rule: ______________)
+- [ ] Shifts.ShiftID        -> remove/fix duplicate ID
+- [ ] Resources.Type        -> standardize casing/spelling
+- [ ] Resources.Cost        -> fill blanks (rule: ______________)
+- [ ] Resources.ActualUsage -> decide rule for negative values (rule: ______________)
+- [ ] Production.Date       -> parse all 3 formats into one consistent date type
+- [ ] Production.LineID     -> map all variants to L1/L2/L3
+- [ ] Production.Shift      -> standardize casing/spacing
+- [ ] Production.Output     -> convert "unknown"/blank to numeric (rule: ______________)
+- [ ] Production.DefectiveUnits -> convert "N/A"/blank to numeric (rule: ______________)
+- [ ] Production negative values -> decide rule (rule: ______________)
+- [ ] Production duplicate rows -> drop exact duplicates
