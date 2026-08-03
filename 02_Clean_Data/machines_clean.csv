@@ -1,0 +1,11 @@
+MachineID,LineID,Name,Status,DowntimeCause,RepairTime,UtilizationRate
+M1,L1,CNC Router,Running,,1.0,0.65
+M2,L1,Table Saw,Running,,2.0,0.8
+M3,L1,Planer,Running,,2.0,0.51
+M4,L2,Edge Bander,Running,,2.0,0.595
+M5,L2,Drill Press,Running,,2.0,0.595
+M6,L2,Sander,Under Repair,Material Jam,4.0,0.5
+M7,L3,Spray Booth,Running,,2.0,0.67
+M8,L3,Upholstery Stapler,Running,,2.0,0.54
+M9,L1,Sander,Running,,2.0,0.595
+M10,L3,Drill Press,Idle,Blade/Tooling Change,2.0,0.595

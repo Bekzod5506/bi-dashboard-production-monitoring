@@ -61,17 +61,17 @@ CLEANING RULES TO DECIDE / APPLY (fill in as you clean)
 - [ ] Products.ProductID    -> resolve duplicate P5, keep one Name
 - [ ] Machines.Status       -> standardize casing (e.g. Title Case)
 - [ ] Machines.UtilizationRate -> convert "%" text to decimal, unify scale
-- [ ] Machines.RepairTime   -> fill blanks (rule: ______________)
+- [ ] Machines.RepairTime   -> fill blanks (rule: median)
 - [ ] Shifts.TotalLaborHours -> strip " hrs", convert to numeric
-- [ ] Shifts.IdleHours      -> fill blanks (rule: ______________)
+- [ ] Shifts.IdleHours      -> fill blanks (rule: zero)
 - [ ] Shifts.ShiftID        -> remove/fix duplicate ID
 - [ ] Resources.Type        -> standardize casing/spelling
-- [ ] Resources.Cost        -> fill blanks (rule: ______________)
-- [ ] Resources.ActualUsage -> decide rule for negative values (rule: ______________)
+- [ ] Resources.Cost        -> fill blanks (rule: median)
+- [ ] Resources.ActualUsage -> rule: absolute value)
 - [ ] Production.Date       -> parse all 3 formats into one consistent date type
 - [ ] Production.LineID     -> map all variants to L1/L2/L3
 - [ ] Production.Shift      -> standardize casing/spacing
-- [ ] Production.Output     -> convert "unknown"/blank to numeric (rule: ______________)
-- [ ] Production.DefectiveUnits -> convert "N/A"/blank to numeric (rule: ______________)
-- [ ] Production negative values -> decide rule (rule: ______________)
+- [ ] Production.Output     -> convert "unknown"/blank to numeric (rule: median)
+- [ ] Production.DefectiveUnits -> convert "N/A"/blank to numeric (rule: zero)
+- [ ] Production negative values -> rule: dropping for negative
 - [ ] Production duplicate rows -> drop exact duplicates
