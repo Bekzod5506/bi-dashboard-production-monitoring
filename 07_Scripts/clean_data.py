@@ -25,7 +25,9 @@ production = production[(production["Output"].isna()) | (production["Output"] >=
 production = production[(production["DefectiveUnits"].isna()) | (production["DefectiveUnits"] >= 0)]
 
 production["Output"] = production["Output"].fillna(production["Output"].median())
+production["Output"] = production["Output"].round().astype(int)
 production["DefectiveUnits"] = production["DefectiveUnits"].fillna(0)
+production["DefectiveUnits"] = production["DefectiveUnits"].round().astype(int)
 
 production = production.drop_duplicates()
 
