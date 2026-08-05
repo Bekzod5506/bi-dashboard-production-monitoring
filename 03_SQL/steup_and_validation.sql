@@ -139,3 +139,4 @@ HAVING COUNT(*) > 1;
 
 -- Out-of-range / impossible values
 SELECT * FROM Production WHERE Output < 0 OR DefectiveUnits < 0 OR DefectiveUnits > Output;
+
